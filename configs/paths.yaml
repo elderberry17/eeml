@@ -1,0 +1,9 @@
+paths:
+  raw_data_dir: data/raw
+  processed_data_dir: data/processed
+  feature_dir: artifacts/features
+  generation_dir: artifacts/generations
+  probe_dir: artifacts/probes
+  plot_dir: artifacts/plots
+  table_dir: artifacts/tables
+  log_dir: artifacts/logs

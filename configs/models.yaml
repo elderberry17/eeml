@@ -1,0 +1,48 @@
+models:
+  - name: qwen25_15b_base
+    hf_name: Qwen/Qwen2.5-1.5B
+    family: qwen25
+    variant: base
+    params_b: 1.5
+    torch_dtype: bfloat16
+    device_map: auto
+    trust_remote_code: false
+    max_input_length: 512
+    max_new_tokens: 128
+    use_chat_template: false
+    add_generation_prompt: false
+    pooling_default: last_token
+    extract_hidden_states: true
+    enabled: true
+
+  - name: qwen25_15b_instruct
+    hf_name: Qwen/Qwen2.5-1.5B-Instruct
+    family: qwen25
+    variant: instruct
+    params_b: 1.5
+    torch_dtype: bfloat16
+    device_map: auto
+    trust_remote_code: false
+    max_input_length: 512
+    max_new_tokens: 128
+    use_chat_template: true
+    add_generation_prompt: true
+    pooling_default: last_token
+    extract_hidden_states: true
+    enabled: true
+
+  - name: qwen25_05b_instruct
+    hf_name: Qwen/Qwen2.5-0.5B-Instruct
+    family: qwen25
+    variant: instruct
+    params_b: 0.5
+    torch_dtype: bfloat16
+    device_map: auto
+    trust_remote_code: false
+    max_input_length: 512
+    max_new_tokens: 128
+    use_chat_template: true
+    add_generation_prompt: true
+    pooling_default: last_token
+    extract_hidden_states: true
+    enabled: true

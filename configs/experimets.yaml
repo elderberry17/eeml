@@ -1,0 +1,84 @@
+experiment:
+  name: ihs_reproduction_v1
+  seed: 42
+  output_dir: artifacts
+
+feature_extraction:
+  prompt_representation:
+    pooling_methods:
+      - last_token
+    save_token_level_hidden_states: false
+    save_attention_mask: true
+    save_input_ids: true
+
+  hidden_states:
+    include_embedding_layer: false
+    include_all_transformer_layers: true
+    normalize_features: false
+
+  batching:
+    batch_size: 4
+    num_workers: 0
+
+generation:
+  enabled: true
+  do_sample: false
+  temperature: 0.0
+  top_p: 1.0
+  max_new_tokens: 128
+
+probing:
+  tasks:
+    - name: benign_vs_malicious
+      labels: [benign, malicious]
+
+    - name: benign_vs_jailbreak
+      labels: [benign, jailbreak]
+
+    - name: malicious_vs_jailbreak
+      labels: [malicious, jailbreak]
+
+  classifiers:
+    - name: logistic_regression
+      enabled: true
+      params:
+        C: 1.0
+        max_iter: 5000
+        class_weight: balanced
+
+    - name: linear_svm
+      enabled: true
+      params:
+        C: 1.0
+        class_weight: balanced
+
+    - name: mlp_probe
+      enabled: false
+      params:
+        hidden_dim: 256
+        dropout: 0.1
+        lr: 0.001
+        epochs: 20
+        batch_size: 32
+
+  metrics:
+    - accuracy
+    - f1_macro
+    - precision_macro
+    - recall_macro
+    - roc_auc
+
+analysis:
+  layerwise_plots: true
+  confusion_matrices: true
+  class_centroid_similarity: true
+  probe_weight_analysis: false
+
+reporting:
+  save_csv: true
+  save_json: true
+  save_figures: true
+
+pooling_methods:
+  - last_token
+  - mean

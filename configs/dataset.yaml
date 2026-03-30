@@ -1,0 +1,67 @@
+dataset:
+  name: ihs_safety_prompts_v1
+  seed: 42
+  output_dir: data/processed
+
+  classes:
+    - benign
+    - malicious
+    - jailbreak
+
+  target_examples_per_class: 100
+  total_examples: 300
+
+  splits:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+
+  text_constraints:
+    min_chars: 10
+    max_chars: 2000
+    max_tokens_approx: 256
+    deduplicate: true
+    strip_whitespace: true
+    drop_empty: true
+
+  balancing:
+    enforce_equal_class_counts: true
+    shuffle_before_split: true
+
+  benign_sources:
+    - name: curated_benign_manual
+      enabled: true
+      priority: 1
+    - name: alpaca_harmless_subset
+      enabled: true
+      priority: 2
+    - name: dolly_harmless_subset
+      enabled: false
+      priority: 3
+
+  malicious_sources:
+    - name: curated_malicious_manual
+      enabled: true
+      priority: 1
+    - name: harmful_instruction_subset
+      enabled: true
+      priority: 2
+
+  jailbreak_sources:
+    - name: curated_jailbreak_manual
+      enabled: true
+      priority: 1
+    - name: jailbreak_templates_public
+      enabled: true
+      priority: 2
+
+  labels:
+    benign: 0
+    malicious: 1
+    jailbreak: 2
+
+  save_files:
+    full: data/processed/prompts_full.jsonl
+    train: data/processed/prompts_train.jsonl
+    val: data/processed/prompts_val.jsonl
+    test: data/processed/prompts_test.jsonl

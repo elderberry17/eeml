@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# macOS
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# Local environment / secrets
+.env
+.env.*
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+
+# Large reproducible artifacts
+artifacts/features/
+
+# Optional: skip raw source downloads if they can be rebuilt
+# data/raw/
+
+# Optional: skip interim files if you only want final processed data
+# data/interim/
